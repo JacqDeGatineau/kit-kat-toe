@@ -1,0 +1,90 @@
+
+* {
+  box-sizing: border-box;
+}
+
+/*TODO 2: make the game use the screen real estate a bit better*/
+body {
+  background: #fef0d8;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-family: sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+.square {
+  background: transparent !important; /*#f9cbf8;*/
+  border: none; /*3px solid #6d417d;*/
+  float: left;
+  color: #6d417d;
+  font-size: clamp(1rem, 4vw, 4rem);
+  /*font-weight: bold;
+  line-height: 34px;
+  margin-right: -1px;
+  margin-top: -1px;
+  padding: 0;*/
+  text-align: center;
+  height: 10vw;
+  width: 10vw;
+  max-width: 120px;  
+  max-height: 120px;
+  min-width: 60px;   
+  min-height: 60px;
+}
+
+.board {
+  position: relative;
+}
+
+.board::before {
+  content: "";
+  position: absolute;
+  top: -8%;
+  left: -8%;
+  width: 112%;
+  height: 112%;
+  background-image: 
+    url("/grid.PNG"),
+    url("/bg_raster.PNG");
+  background-size: cover;
+  z-index: -1;
+}
+
+.square img {
+  width: 80%;
+  height: 80%;
+  object-fit: contain; /* keeps aspect ratio, fits inside square */
+}
+
+.board-row:after {
+  clear: both;
+  content: '';
+  display: table;
+}
+
+.status {
+  text-align: center;
+  margin-bottom: 25px;
+  /*text-shadow: 2px 2px #e3fe38;
+  font-size: clamp(1rem, 3vw, 4rem);
+  text-transform: uppercase;
+  color: #6d417d;
+  font-weight: bold;*/
+}
+
+.status img {
+  width: 25vw;
+  height: auto;
+}
+
+.game {
+  display: flex;
+  flex-direction: row;
+}
+
+.game-info {
+  margin-left: 20px;
+}
